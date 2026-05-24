@@ -1,0 +1,86 @@
+<view class="page-shell page-padding">
+  <view class="hero-strip card">
+    <text class="hero-strip-title">按岗位快速筛选</text>
+    <text class="hero-strip-subtitle">先找合适的 AI，再决定录用方式</text>
+  </view>
+
+  <scroll-view class="filter-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+    <block wx:for="{{categories}}" wx:key="*this">
+      <view class="filter-chip {{selectedCategory === item ? 'filter-chip-active' : ''}}" data-value="{{item}}" bindtap="selectCategory">
+        {{item}}
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="toolbar card">
+    <view class="toolbar-left">
+      <text class="toolbar-count">共 {{displayList.length}} 个 AI 员工</text>
+      <text class="toolbar-hint">仅展示适合快速落地的岗位</text>
+    </view>
+    <view class="toolbar-right">
+      <text class="toolbar-cert-label">仅看认证</text>
+      <switch checked="{{certOnly}}" color="#165DFF" bindchange="toggleCert" />
+    </view>
+  </view>
+
+  <scroll-view class="sort-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+    <block wx:for="{{sortOptions}}" wx:key="*this">
+      <view class="sort-chip {{selectedSort === item ? 'sort-chip-active' : ''}}" data-value="{{item}}" bindtap="selectSort">
+        {{item}}
+      </view>
+    </block>
+  </scroll-view>
+
+  <block wx:for="{{displayList}}" wx:key="id">
+    <view class="list-card card" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="list-card-head">
+        <view class="list-avatar">{{item.shortName}}</view>
+        <view class="list-main">
+          <view class="list-title-row">
+            <text class="list-title">{{item.name}}</text>
+            <text class="list-level">{{item.level}}</text>
+          </view>
+          <text class="list-subtitle">{{item.developer}} · {{item.developerLevel}}开发者</text>
+          <view class="tag-row">
+            <block wx:for="{{item.skills}}" wx:key="*this">
+              <text class="tag">{{item}}</text>
+            </block>
+          </view>
+        </view>
+      </view>
+
+      <view class="list-meta-grid">
+        <view class="meta-pill">
+          <text class="meta-label">服务企业</text>
+          <text class="meta-value">{{item.companies}}</text>
+        </view>
+        <view class="meta-pill">
+          <text class="meta-label">好评率</text>
+          <text class="meta-value">{{item.ratingRate}}%</text>
+        </view>
+        <view class="meta-pill">
+          <text class="meta-label">响应速度</text>
+          <text class="meta-value">{{item.response}}</text>
+        </view>
+      </view>
+
+      <view class="billing-row">
+        <block wx:for="{{item.billingTags}}" wx:key="*this">
+          <text class="billing-tag">{{item}}</text>
+        </block>
+      </view>
+
+      <view class="list-card-foot">
+        <view>
+          <text class="muted">起步价 </text>
+          <text class="price-text list-price">{{item.price}}</text>
+          <text class="muted"> 元/月</text>
+        </view>
+        <view class="list-action">
+          <view wx:if="{{item.cert}}" class="cert-badge">平台认证</view>
+          <view class="primary-btn small-btn" data-id="{{item.id}}" catchtap="openInterview">面试</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

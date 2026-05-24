@@ -1,0 +1,139 @@
+<view wx:if="{{ai}}" class="page-shell detail-page">
+  <view class="detail-hero">
+    <view class="detail-avatar">{{ai.shortName}}</view>
+    <text class="detail-title">{{ai.name}}</text>
+    <text class="detail-desc">{{ai.description}}</text>
+    <view class="detail-tags">
+      <text class="hero-chip">{{ai.level}}</text>
+      <text class="hero-chip ghost-chip">{{ai.developerLevel}}开发者</text>
+      <text wx:if="{{ai.cert}}" class="hero-chip success-chip">平台认证</text>
+    </view>
+  </view>
+
+  <view class="page-padding detail-body">
+    <view class="detail-stats card">
+      <view class="detail-stat">
+        <text class="detail-stat-value">{{ai.rating}}</text>
+        <text class="detail-stat-label">评分</text>
+      </view>
+      <view class="detail-stat">
+        <text class="detail-stat-value">{{ai.companies}}</text>
+        <text class="detail-stat-label">服务企业</text>
+      </view>
+      <view class="detail-stat">
+        <text class="detail-stat-value">{{ai.ratingRate}}%</text>
+        <text class="detail-stat-label">好评率</text>
+      </view>
+      <view class="detail-stat">
+        <text class="detail-stat-value">{{ai.response}}</text>
+        <text class="detail-stat-label">平均响应</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">计费方式</text>
+      <block wx:for="{{ai.billingModes}}" wx:key="id">
+        <view class="billing-card card {{selectedBillingIndex === index ? 'billing-card-active' : ''}}" data-index="{{index}}" bindtap="selectBilling">
+          <view>
+            <text class="billing-name">{{item.name}}</text>
+            <text class="billing-desc">{{item.desc}}</text>
+          </view>
+          <text class="billing-price">{{item.price}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section">
+      <text class="section-title">开发者信息</text>
+      <view class="developer-box card">
+        <view class="developer-badge">{{ai.developerAvatarText}}</view>
+        <view class="developer-content">
+          <text class="developer-title">{{ai.developer}}</text>
+          <text class="developer-text">{{ai.developerLevel}}开发者 · 已服务 {{ai.companies}} 家企业</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">核心能力</text>
+      <view class="capability-grid">
+        <block wx:for="{{ai.capabilities}}" wx:key="label">
+          <view class="capability-card card">
+            <text class="capability-value">{{item.value}}</text>
+            <text class="capability-label">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">擅长技能</text>
+      <view class="skills-card card">
+        <block wx:for="{{ai.skills}}" wx:key="*this">
+          <text class="skill-pill">{{item}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">能做什么</text>
+      <view class="scope-card card">
+        <block wx:for="{{ai.canDo}}" wx:key="*this">
+          <view class="scope-item">
+            <text class="scope-dot ok">✓</text>
+            <text class="scope-text">{{item}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="scope-card card warning-scope">
+        <block wx:for="{{ai.cannotDo}}" wx:key="*this">
+          <view class="scope-item">
+            <text class="scope-dot warn">!</text>
+            <text class="scope-text">{{item}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">支持平台</text>
+      <view class="platform-card card">
+        <block wx:for="{{ai.platforms}}" wx:key="*this">
+          <text class="platform-pill">{{item}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">真实评价</text>
+      <block wx:if="{{ai.reviews.length}}">
+        <block wx:for="{{ai.reviews}}" wx:key="time">
+          <view class="review-card card">
+            <view class="review-head">
+              <view class="review-avatar">{{item.avatarText}}</view>
+              <view class="review-main">
+                <text class="review-name">{{item.name}} · {{item.company}}</text>
+                <text class="review-time">使用 {{item.days}} 天 · {{item.time}}</text>
+              </view>
+              <text class="review-rate">{{item.rating}} 分</text>
+            </view>
+            <text class="review-content">{{item.content}}</text>
+          </view>
+        </block>
+      </block>
+      <view wx:else class="review-card card">
+        <text class="muted">暂无公开评价</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-bar">
+    <view class="detail-price-wrap">
+      <text class="muted">起步价 </text>
+      <text class="price-text detail-price">{{ai.price}}</text>
+      <text class="muted"> 元/月</text>
+    </view>
+    <view class="ghost-btn" bindtap="openInterview">在线面试</view>
+    <view class="detail-hire-btn" bindtap="hireNow">立即录用</view>
+  </view>
+</view>

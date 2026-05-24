@@ -1,0 +1,133 @@
+<view class="page-shell">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="hero-copy">
+        <text class="hero-title">千里职聘 AI</text>
+        <text class="hero-city">企业智能用工平台</text>
+      </view>
+    </view>
+    <view class="search-entry" bindtap="goToList">
+      <text class="search-icon">搜</text>
+      <text class="search-text">搜索你需要的 AI 员工，如客服、选品、文案</text>
+    </view>
+  </view>
+
+  <view class="page-padding">
+    <swiper class="banner-swiper" autoplay circular indicator-dots indicator-color="rgba(255,255,255,0.36)" indicator-active-color="#FFFFFF">
+      <block wx:for="{{banners}}" wx:key="id">
+        <swiper-item>
+          <view class="banner-card" style="background: linear-gradient(135deg, {{item.accent}} 0%, #0b1f52 100%);">
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-subtitle">{{item.subtitle}}</text>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">热门岗位</text>
+        <text class="section-link" bindtap="goToList">查看全部</text>
+      </view>
+      <scroll-view class="category-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="category-all">全部</view>
+        <block wx:for="{{categories}}" wx:key="*this">
+          <view class="category-item">{{item}}</view>
+        </block>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="guarantee-row card">
+        <view class="guarantee-item">
+          <text class="guarantee-icon">保</text>
+          <text class="guarantee-text">平台担保</text>
+        </view>
+        <view class="guarantee-item">
+          <text class="guarantee-icon">退</text>
+          <text class="guarantee-text">7 天退款</text>
+        </view>
+        <view class="guarantee-item">
+          <text class="guarantee-icon">赔</text>
+          <text class="guarantee-text">先行赔付</text>
+        </view>
+        <view class="guarantee-item">
+          <text class="guarantee-icon">安</text>
+          <text class="guarantee-text">数据安全</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">金牌开发者</text>
+        <text class="section-subtitle-inline">优先交付、质量更稳</text>
+      </view>
+      <scroll-view class="developer-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+        <block wx:for="{{topDevelopers}}" wx:key="id">
+          <view class="developer-card card">
+            <view class="developer-avatar">{{item.avatarText}}</view>
+            <text class="developer-name">{{item.name}}</text>
+            <text class="developer-level">{{item.level}}</text>
+            <text class="developer-desc">已上架 {{item.aiCount}} 个 AI，服务 {{item.companyCount}} 家企业</text>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">本周热门 AI 员工</text>
+        <text class="section-link" bindtap="goToList">更多</text>
+      </view>
+      <block wx:for="{{featuredList}}" wx:key="id">
+        <view class="ai-card card" data-id="{{item.id}}" bindtap="openDetail">
+          <view class="ai-card-top">
+            <view class="ai-avatar">{{item.shortName}}</view>
+            <view class="ai-content">
+              <view class="ai-name-row">
+                <text class="ai-name">{{item.name}}</text>
+                <text wx:if="{{item.cert}}" class="ai-cert">认证</text>
+              </view>
+              <view class="tag-row">
+                <block wx:for="{{item.skills}}" wx:key="*this">
+                  <text class="tag">{{item}}</text>
+                </block>
+              </view>
+              <text class="ai-meta">{{item.developer}} · 服务 {{item.companies}} 家企业</text>
+              <text class="ai-meta">好评 {{item.ratingRate}}% · 响应 {{item.response}} · 日均 Token {{item.tokenPerDay}}</text>
+            </view>
+          </view>
+          <view class="ai-card-bottom">
+            <view>
+              <text class="muted">起步价</text>
+              <text class="price-text ai-price">{{item.price}}</text>
+              <text class="muted"> 元/月</text>
+            </view>
+            <view class="primary-btn" data-id="{{item.id}}" catchtap="openInterview">在线面试</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">解决方案套装</text>
+        <text class="section-subtitle-inline">按场景打包更省</text>
+      </view>
+      <view class="solution-grid">
+        <block wx:for="{{solutions}}" wx:key="id">
+          <view class="solution-card card">
+            <text class="solution-count">{{item.count}} 个 AI</text>
+            <text class="solution-name">{{item.name}}</text>
+            <view class="solution-price-row">
+              <text class="price-text">{{item.packagePrice}} 元</text>
+              <text class="solution-old">{{item.originalPrice}} 元</text>
+            </view>
+            <text class="solution-save">立省 {{item.saving}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

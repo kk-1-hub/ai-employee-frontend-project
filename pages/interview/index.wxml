@@ -1,0 +1,91 @@
+<view wx:if="{{ai}}" class="interview-page">
+  <view class="interview-head">
+    <view class="interview-head-left">
+      <view class="interview-avatar">{{ai.shortName}}</view>
+      <view>
+        <text class="interview-title">{{ai.name}}</text>
+        <text class="interview-status">在线 · {{ai.level}} · 好评 {{ai.ratingRate}}%</text>
+      </view>
+    </view>
+    <view class="interview-badge">可试聊</view>
+  </view>
+
+  <view class="ability-toggle card" bindtap="toggleAbility">
+    <view>
+      <text class="ability-toggle-title">AI 能力档案</text>
+      <text class="ability-toggle-desc">查看它的核心能力和工作边界</text>
+    </view>
+    <text class="ability-toggle-arrow">{{showAbility ? '收起' : '展开'}}</text>
+  </view>
+
+  <view wx:if="{{showAbility}}" class="ability-panel card">
+    <view class="ability-row">
+      <block wx:for="{{ai.capabilities}}" wx:key="label">
+        <view class="ability-item">
+          <text class="ability-value">{{item.value}}</text>
+          <text class="ability-label">{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+    <view class="ability-tags">
+      <block wx:for="{{ai.skills}}" wx:key="*this">
+        <text class="ability-tag">{{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <view class="quick-strip">
+    <block wx:for="{{quickPrompts}}" wx:key="*this">
+      <view class="quick-chip" data-value="{{item}}" bindtap="usePrompt">{{item}}</view>
+    </block>
+  </view>
+
+  <scroll-view class="message-scroll" scroll-y scroll-into-view="{{scrollIntoView}}">
+    <block wx:for="{{messages}}" wx:key="id">
+      <view id="{{item.id}}">
+        <view wx:if="{{item.type === 'system'}}" class="system-msg">
+          <text class="system-text">{{item.content}}</text>
+        </view>
+        <view wx:elif="{{item.type === 'user'}}" class="user-row">
+          <view class="user-bubble">{{item.content}}</view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <view wx:else class="ai-row">
+          <view class="ai-bubble-wrap">
+            <view class="mini-avatar">{{ai.shortName}}</view>
+            <view>
+              <view class="ai-bubble">
+                <text>{{item.content}}</text>
+                <text wx:if="{{item.id === streamingAiMessageId && isAiTyping}}" class="typing-cursor">|</text>
+              </view>
+              <view class="msg-foot">
+                <text class="msg-time">{{item.time}}</text>
+                <text class="token-text">Token {{item.token}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{awaitingAiResponse && !streamingAiMessageId}}" id="thinking-bubble" class="ai-row">
+      <view class="ai-bubble-wrap">
+        <view class="mini-avatar">{{ai.shortName}}</view>
+        <view>
+          <view class="ai-bubble thinking-bubble">
+            <view class="thinking-dots">
+              <text class="thinking-text">thinking</text>
+              <text class="thinking-dot thinking-dot-1">.</text>
+              <text class="thinking-dot thinking-dot-2">.</text>
+              <text class="thinking-dot thinking-dot-3">.</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input class="msg-input" placeholder="输入问题，直接测试 AI 的表现" value="{{inputValue}}" bindinput="handleInput" confirm-type="send" bindconfirm="sendByButton" />
+    <view class="send-btn" bindtap="sendByButton">发送</view>
+  </view>
+</view>

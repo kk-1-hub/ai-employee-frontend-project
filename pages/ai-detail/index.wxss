@@ -1,0 +1,338 @@
+.detail-page {
+  padding-bottom: 170rpx;
+}
+
+.detail-hero {
+  padding: 36rpx 24rpx 110rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #165dff 0%, #0b1f52 100%);
+}
+
+.detail-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  margin: 0 auto;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.detail-title {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.detail-desc {
+  display: block;
+  width: 88%;
+  margin: 12rpx auto 0;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.detail-tags {
+  margin-top: 18rpx;
+}
+
+.hero-chip {
+  display: inline-block;
+  margin: 0 6rpx 10rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 22rpx;
+}
+
+.ghost-chip {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.success-chip {
+  background: rgba(0, 180, 42, 0.2);
+}
+
+.detail-body {
+  margin-top: -80rpx;
+}
+
+.detail-stats {
+  display: flex;
+  padding: 24rpx 12rpx;
+}
+
+.detail-stat {
+  width: 25%;
+  text-align: center;
+}
+
+.detail-stat-value {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.detail-stat-label {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #86909c;
+}
+
+.billing-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  margin-top: 16rpx;
+  border: 2rpx solid transparent;
+}
+
+.billing-card-active {
+  border-color: #165dff;
+}
+
+.billing-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.billing-desc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.billing-price {
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #165dff;
+}
+
+.developer-box {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.developer-badge {
+  width: 88rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 24rpx;
+  background: #edf4ff;
+  color: #165dff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.developer-content {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.developer-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.developer-text {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.capability-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.capability-card {
+  width: 48%;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.capability-value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #165dff;
+}
+
+.capability-label {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.skills-card,
+.platform-card {
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.skill-pill,
+.platform-pill {
+  display: inline-block;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #edf4ff;
+  color: #165dff;
+  font-size: 22rpx;
+}
+
+.scope-card {
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.warning-scope {
+  background: #fff8f3;
+}
+
+.scope-item {
+  display: flex;
+  margin-bottom: 14rpx;
+}
+
+.scope-dot {
+  width: 32rpx;
+  color: #165dff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.scope-dot.ok {
+  color: #00b42a;
+}
+
+.scope-dot.warn {
+  color: #ff7d00;
+}
+
+.scope-text {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #4e5969;
+}
+
+.review-card {
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+}
+
+.review-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  background: #edf4ff;
+  color: #165dff;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.review-main {
+  flex: 1;
+  margin-left: 14rpx;
+}
+
+.review-name {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.review-time {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.review-rate {
+  font-size: 24rpx;
+  color: #ff7d00;
+}
+
+.review-content {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #4e5969;
+}
+
+.detail-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  box-shadow: 0 -8rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.detail-price-wrap {
+  flex: 1;
+}
+
+.detail-price {
+  font-size: 34rpx;
+}
+
+.ghost-btn,
+.detail-hire-btn {
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.ghost-btn {
+  margin-left: 12rpx;
+  border: 1rpx solid #165dff;
+  color: #165dff;
+}
+
+.detail-hire-btn {
+  margin-left: 12rpx;
+  background: #ff7d00;
+  color: #ffffff;
+}

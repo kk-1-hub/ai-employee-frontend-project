@@ -1,0 +1,67 @@
+page {
+  background: #f5f7fa;
+  color: #1f2329;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+view,
+text,
+swiper,
+swiper-item,
+scroll-view,
+image,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.page-padding {
+  padding: 24rpx;
+}
+
+.section {
+  margin-top: 28rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.section-subtitle {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #86909c;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(15, 23, 42, 0.05);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #edf4ff;
+  color: #165dff;
+  font-size: 22rpx;
+}
+
+.muted {
+  color: #86909c;
+}
+
+.price-text {
+  color: #ff7d00;
+  font-weight: 700;
+}

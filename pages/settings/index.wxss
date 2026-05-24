@@ -1,0 +1,83 @@
+.settings-title {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.settings-card {
+  overflow: hidden;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f2f3f5;
+}
+
+.settings-item:last-child {
+  border-bottom: 0;
+}
+
+.settings-icon {
+  width: 68rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  background: #edf4ff;
+  color: #165dff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.settings-main {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.settings-name {
+  font-size: 28rpx;
+  color: #1f2329;
+}
+
+.settings-right {
+  display: flex;
+  align-items: center;
+}
+
+.settings-value,
+.settings-arrow {
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.settings-arrow {
+  margin-left: 8rpx;
+}
+
+.status-text {
+  font-size: 22rpx;
+  color: #00b42a;
+}
+
+.version-text {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #fff3e8;
+  color: #ff7d00;
+  font-size: 20rpx;
+}
+
+.logout-btn {
+  margin-top: 36rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #f53f3f;
+  font-size: 28rpx;
+  font-weight: 700;
+}

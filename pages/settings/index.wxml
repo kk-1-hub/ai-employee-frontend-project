@@ -1,0 +1,26 @@
+<view class="page-shell page-padding">
+  <block wx:for="{{sections}}" wx:key="title" wx:for-item="section" wx:for-index="sectionIndex">
+    <view class="section">
+      <text class="settings-title">{{section.title}}</text>
+      <view class="settings-card card">
+        <block wx:for="{{section.items}}" wx:key="key" wx:for-item="settingItem" wx:for-index="itemIndex">
+          <view class="settings-item" data-section-index="{{sectionIndex}}" data-item-index="{{itemIndex}}" data-key="{{settingItem.key}}" bindtap="handleItemTap">
+            <view class="settings-icon">{{settingItem.icon}}</view>
+            <view class="settings-main">
+              <text class="settings-name">{{settingItem.name}}</text>
+            </view>
+            <view class="settings-right">
+              <switch wx:if="{{settingItem.type === 'switch'}}" checked="{{switchValues[settingItem.key]}}" color="#165DFF" data-key="{{settingItem.key}}" bindchange="handleSwitchChange" />
+              <text wx:elif="{{settingItem.type === 'status'}}" class="status-text">{{settingItem.value}}</text>
+              <text wx:elif="{{settingItem.type === 'version'}}" class="version-text">{{settingItem.value}}</text>
+              <text wx:elif="{{settingItem.value}}" class="settings-value">{{settingItem.value}}</text>
+              <text wx:if="{{settingItem.type !== 'switch'}}" class="settings-arrow">></text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+</view>

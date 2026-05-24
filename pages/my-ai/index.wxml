@@ -1,0 +1,115 @@
+<view class="page-shell page-padding">
+  <view class="team-hero">
+    <text class="team-title">我的 AI 团队</text>
+    <view class="team-stats">
+      <view class="team-stat">
+        <text class="team-stat-value">{{myAIEmployees.length}}</text>
+        <text class="team-stat-label">在岗 AI</text>
+      </view>
+      <view class="team-stat">
+        <text class="team-stat-value">1286</text>
+        <text class="team-stat-label">今日任务</text>
+      </view>
+      <view class="team-stat">
+        <text class="team-stat-value">32600</text>
+        <text class="team-stat-label">今日 Token</text>
+      </view>
+      <view class="team-stat">
+        <text class="team-stat-value">¥86</text>
+        <text class="team-stat-label">今日成本</text>
+      </view>
+    </view>
+    <text class="team-banner">本月累计节省人力成本约 ¥8,600</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">已录用 AI</text>
+    <block wx:for="{{myAIEmployees}}" wx:key="id">
+      <view class="employee-card card">
+        <view class="employee-head">
+          <view class="employee-avatar">{{item.avatarText}}</view>
+          <view class="employee-main">
+            <view class="employee-title-row">
+              <text class="employee-name">{{item.name}}</text>
+              <text class="employee-status {{item.status === 'working' ? 'working' : 'pending'}}">
+                {{item.status === 'working' ? '工作中' : '待授权'}}
+              </text>
+            </view>
+            <text wx:if="{{item.status === 'working'}}" class="employee-info">今日回复 {{item.todayReplies}} 条 · 转化率 {{item.conversionRate}}%</text>
+            <text wx:if="{{item.status === 'working'}}" class="employee-info">今日 Token {{item.todayToken}}</text>
+            <text wx:else class="employee-info">等待完成平台授权后正式上岗</text>
+          </view>
+        </view>
+        <view class="employee-actions">
+          <view class="employee-btn" data-id="{{item.id}}" bindtap="openBoard">看板</view>
+          <view class="employee-btn">训练</view>
+          <view class="employee-btn danger-btn">停用</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section">
+    <text class="section-title">核心功能</text>
+    <view class="function-grid card">
+      <block wx:for="{{myAIFunctions}}" wx:key="name">
+        <view class="function-item">
+          <view class="function-icon">{{item.icon}}</view>
+          <text class="function-name">{{item.name}}</text>
+          <text class="function-desc">{{item.desc}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">快捷操作</text>
+    <view class="quick-card card">
+      <view class="quick-action" bindtap="goToList">
+        <text class="quick-action-title">录用新 AI</text>
+        <text class="quick-action-desc">从 AI 列表继续扩充团队</text>
+      </view>
+      <view class="quick-action">
+        <text class="quick-action-title">月度报告</text>
+        <text class="quick-action-desc">查看各 AI 的成本和产出</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showBoard}}" class="dialog-mask" bindtap="closeBoard">
+    <view class="board-panel" catchtap="noop">
+      <text class="board-title">{{selectedAi.name}} 工作看板</text>
+      <view class="board-grid">
+        <view class="board-block">
+          <text class="board-value">{{selectedAi.todayReplies}}</text>
+          <text class="board-label">今日回复</text>
+        </view>
+        <view class="board-block">
+          <text class="board-value">{{selectedAi.conversionRate}}%</text>
+          <text class="board-label">转化率</text>
+        </view>
+        <view class="board-block">
+          <text class="board-value">{{selectedAi.todayToken}}</text>
+          <text class="board-label">今日 Token</text>
+        </view>
+        <view class="board-block">
+          <text class="board-value">99%</text>
+          <text class="board-label">完成率</text>
+        </view>
+      </view>
+      <view class="chart-card">
+        <text class="chart-title">近 7 天 Token 趋势</text>
+        <view class="chart-bars">
+          <view class="bar h40"></view>
+          <view class="bar h60"></view>
+          <view class="bar h46"></view>
+          <view class="bar h80"></view>
+          <view class="bar h52"></view>
+          <view class="bar h68"></view>
+          <view class="bar h58"></view>
+        </view>
+      </view>
+      <view class="dialog-confirm full-btn" bindtap="closeBoard">关闭</view>
+    </view>
+  </view>
+</view>

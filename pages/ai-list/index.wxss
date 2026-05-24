@@ -1,0 +1,218 @@
+.hero-strip {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #edf4ff 100%);
+}
+
+.hero-strip-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.hero-strip-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #86909c;
+}
+
+.filter-scroll,
+.sort-scroll {
+  margin-bottom: 18rpx;
+  white-space: nowrap;
+}
+
+.filter-chip,
+.sort-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  margin-right: 14rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #4e5969;
+  font-size: 24rpx;
+}
+
+.filter-chip-active,
+.sort-chip-active {
+  background: #165dff;
+  color: #ffffff;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.toolbar-count {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.toolbar-hint {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar-cert-label {
+  margin-right: 10rpx;
+  font-size: 22rpx;
+  color: #4e5969;
+}
+
+.list-card {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.list-card-head {
+  display: flex;
+}
+
+.list-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #edf4ff 0%, #dbe9ff 100%);
+  color: #165dff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.list-main {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.list-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.list-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.list-level {
+  margin-left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: #fff3e8;
+  color: #ff7d00;
+  font-size: 20rpx;
+}
+
+.list-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.tag-row {
+  margin-top: 12rpx;
+}
+
+.tag {
+  display: inline-block;
+  margin-right: 10rpx;
+  margin-bottom: 8rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f2f3f5;
+  color: #4e5969;
+  font-size: 22rpx;
+}
+
+.list-meta-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.meta-pill {
+  width: 32%;
+  padding: 18rpx 16rpx;
+  border-radius: 20rpx;
+  background: #f7f8fa;
+}
+
+.meta-label {
+  display: block;
+  font-size: 20rpx;
+  color: #86909c;
+}
+
+.meta-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.billing-row {
+  margin-top: 16rpx;
+}
+
+.billing-tag {
+  display: inline-block;
+  margin-right: 10rpx;
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #edf4ff;
+  color: #165dff;
+  font-size: 22rpx;
+}
+
+.list-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f2f3f5;
+}
+
+.list-price {
+  font-size: 34rpx;
+}
+
+.list-action {
+  display: flex;
+  align-items: center;
+}
+
+.cert-badge {
+  margin-right: 12rpx;
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #e8fff1;
+  color: #00b42a;
+  font-size: 20rpx;
+}
+
+.small-btn {
+  padding: 14rpx 24rpx;
+}

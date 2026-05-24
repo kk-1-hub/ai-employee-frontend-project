@@ -1,0 +1,69 @@
+<view class="page-shell page-padding">
+  <view class="profile-card card">
+    <view class="profile-avatar-wrap">
+      <view class="profile-avatar">{{profile.avatarText}}</view>
+      <text class="profile-badge">{{profile.badge}}</text>
+    </view>
+    <view class="profile-main">
+      <text class="profile-name">{{profile.name}}</text>
+      <text class="profile-company">{{profile.company}}</text>
+    </view>
+    <view class="profile-edit" wx:if="{{!loggedIn}}" bindtap="handleLoginTap">
+      {{loading ? '登录中' : '去登录'}}
+    </view>
+    <view class="profile-edit" wx:elif="{{loggedIn}}" bindtap="handleLogoutTap">退出</view>
+  </view>
+
+  <view class="auth-card card">
+    <view class="auth-header">
+      <text class="auth-title">登录信息</text>
+      <text class="auth-status {{loggedIn ? 'auth-status-on' : 'auth-status-off'}}">
+        {{loginSummary.title}}
+      </text>
+    </view>
+    <block wx:for="{{loginSummary.lines}}" wx:key="*this">
+      <text class="auth-line">{{item}}</text>
+    </block>
+    <view class="auth-action" wx:if="{{!loggedIn}}" bindtap="handleLoginTap">
+      {{loading ? '正在发起微信登录...' : '使用微信开发态登录'}}
+    </view>
+  </view>
+
+  <view class="stats-card card">
+    <view class="stats-item">
+      <text class="stats-value">{{profile.onlineAI}}</text>
+      <text class="stats-label">在岗 AI</text>
+    </view>
+    <view class="divider"></view>
+    <view class="stats-item">
+      <text class="stats-value">¥{{profile.monthlySpend}}</text>
+      <text class="stats-label">本月消费</text>
+    </view>
+    <view class="divider"></view>
+    <view class="stats-item">
+      <text class="stats-value">¥{{profile.savedCost}}</text>
+      <text class="stats-label">累计节省</text>
+    </view>
+  </view>
+
+  <view class="member-card">
+    <view>
+      <text class="member-title">企业会员权益</text>
+      <text class="member-desc">优先体验新 AI、享受专属折扣和客户成功支持</text>
+    </view>
+    <text class="member-arrow">进入</text>
+  </view>
+
+  <view class="menu-card card">
+    <block wx:for="{{menuItems}}" wx:key="name">
+      <view class="menu-item" data-index="{{index}}" bindtap="handleMenuTap">
+        <view class="menu-icon">{{item.icon}}</view>
+        <view class="menu-main">
+          <text class="menu-name">{{item.name}}</text>
+          <text class="menu-desc">{{item.desc}}</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+    </block>
+  </view>
+</view>
